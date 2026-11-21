@@ -112,7 +112,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     zoom: .75
   },
  {
-    file: "Lambein-Sweatshirt@0.25x.jpg",
+    file: "HardCider_Mockup@0.25x.jpg",
     name: "Hall Brawl Contest Winner",
     date: "2026",
     short: "This logo won a completion for my university Dorm sweatshirt competition.",
@@ -120,7 +120,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
      crop: "center top"
   },
   {
-    file: "ProductReplacement@0.25x.jpg",
+    file: "Lambein-Sweatshirt@0.25x.jpg",
     name: "Vine and Branches Logo",
     date: "2026",
     short: "A logo for a young adults group called Vine and Branches.",
@@ -132,12 +132,12 @@ window.GRAPHIC_DESIGN_ITEMS = [
     long: "During my internship with Masthof Press, this was a collaboration with the authors of the book to design the layout and cover.",
     photos: [
       {
-        file: "Book1_Mockup0.25x.jpg",
+        file: "Book#1_Mockup@0.25x.jpg",
         name: "Children's Book Cover Design",
         short: "A children's book designed while working for Masthof Press."
       },
       {
-        file: "Book2_Mockup0.25x.jpg",
+        file: "Book#2_Mockup@0.25x.jpg",
         name: "Children's Book Cover Design",
         short: "A children's book designed while working for Masthof Press."
       }
