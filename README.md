@@ -69,6 +69,7 @@ That's it. You never need to touch the web page files themselves.
 | The **slideshow behind the name** on the home page | the **`photos`** folder, using its `config.js` |
 | The **About** page text and headshot | `about.html` |
 | Contact details | `contact.html` |
+| Whether the Contact page says she's **taking projects** | `contact-config.js` (set `acceptingProjects` to `true` or `false`) |
 | Colors, fonts, spacing | `styles.css` (advanced) |
 
 **The golden rule:** an image file must sit **in the same folder as the `config.js` that lists it.**

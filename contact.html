@@ -33,13 +33,12 @@
   <div class="wrap">
     <div class="page-intro">
       <span class="eyebrow-num">Contact</span>
-      <!-- TODO: placeholder availability line — edit as needed. -->
-      <h1 class="h-section">Currently booking new projects</h1>
-      <p class="lede">Get in touch about print, identity, or photography work.</p>
+      <h1 class="h-section" id="contact-heading">Currently booking new projects</h1>
+      <p class="lede" id="contact-message">Get in touch about print, identity, or photography work.</p>
     </div>
 
-    <div class="contact-grid">
-      <div>
+    <div class="contact-grid" id="contact-grid">
+      <div id="contact-form-wrap">
         <form>
           <div class="field">
             <label for="name">Name</label>
@@ -107,6 +106,27 @@
     </div>
   </footer>
 
+<script src="contact-config.js"></script>
 <script src="script.js"></script>
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    var s = window.CONTACT_SETTINGS;
+    if (!s) return; // no config file: the page stays as written above
+
+    var open = s.acceptingProjects !== false;
+    var heading = document.getElementById('contact-heading');
+    var message = document.getElementById('contact-message');
+
+    if (heading) heading.textContent = open ? (s.availableHeading || heading.textContent) : (s.unavailableHeading || 'Not currently taking new projects');
+    if (message) message.textContent = open ? (s.availableMessage || message.textContent) : (s.unavailableMessage || message.textContent);
+
+    if (!open && s.hideForm !== false) {
+      var wrap = document.getElementById('contact-form-wrap');
+      var grid = document.getElementById('contact-grid');
+      if (wrap) wrap.hidden = true;
+      if (grid) grid.classList.add('contact-grid--no-form');
+    }
+  });
+</script>
 </body>
 </html>
