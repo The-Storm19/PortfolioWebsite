@@ -153,7 +153,8 @@ window.GRAPHIC_DESIGN_ITEMS = [
     date: "2026",
     short: "This illustration was used for product label.",
     long: "Product label design for a brewer that made small-batch, handcrafted wine and hard cider. The customer wanted an illustrated character inspired by a Mari Lwyd and shillelagh walking stick. One hand is holding a stick that looks like a clove, and the other hand is holding a stick of cinnamon. The customer wanted a vintage, elegant feel for the design.",
-    crop: "center top",
+    crop: "50% 80%",
+    zoom: 1.5
   },
  {
     file: "Lambein-Sweatshirt@0.25x.jpg",
@@ -161,7 +162,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     date: "2026",
     short: "This logo won a completion for my university Dorm sweatshirt competition.",
     long: "The sweatshirt design was inspired by the unique building architecture of Lambein residence hall, while taking a minimalist approach to create wearable college attire. The design won the Hall Brawl Contest and was produced into sweatshirts sold on the campus. In the end, this design won but was changed to add a bible verse. Therefore, the font is not the same as had originally been envisioned.",
-    crop: "center top",
+    crop: "center center",
     zoom: 1.25
   },
   {
@@ -169,7 +170,8 @@ window.GRAPHIC_DESIGN_ITEMS = [
     name: "Vine and Branches Logo",
     date: "2026",
     short: "A logo for a young adults group called Vine and Branches.",
-    long: "This logo was redesigned for a church young adult group. The client requested that it include the letters V and B. The sideways oval represents a crown, while the cross replaced the “and” symbol, both representing Christian faith. Multiple iterations were created to achieve a final, successful product."
+    long: "This logo was redesigned for a church young adult group. The client requested that it include the letters V and B. The sideways oval represents a crown, while the cross replaced the “and” symbol, both representing Christian faith. Multiple iterations were created to achieve a final, successful product.",
+    zoom: 1.25
   },
   {
     group: "Children's Book Covers",
@@ -179,12 +181,14 @@ window.GRAPHIC_DESIGN_ITEMS = [
       {
         file: "Book1_Mockup0.5x.jpg",
         name: "Children's Book Cover Design",
-        short: "A children's book designed while working for Masthof Press."
+        short: "A children's book designed while working for Masthof Press.",
+        zoom: 1.5
       },
       {
         file: "Book2_Mockup0.25x.jpg",
         name: "Children's Book Cover Design",
-        short: "A children's book designed while working for Masthof Press."
+        short: "A children's book designed while working for Masthof Press.",
+        zoom: 1.5
       }
     ]
   },
