@@ -49,6 +49,14 @@ var GALLERY_FALLBACK_PAIRS = [
   ['#1D2642', '#18190F']
 ];
 
+// Builds the web address of an image from its folder and file name. Each
+// part of the path is encoded separately, so characters such as # ? % & in
+// a file name (e.g. "Book#1_Mockup.jpg") can't be mistaken for URL
+// punctuation.
+function imageUrl(folder, file) {
+  return (folder + '/' + file).split('/').map(encodeURIComponent).join('/');
+}
+
 function isGalleryGroup(entry) {
   return !!entry && Array.isArray(entry.photos);
 }
@@ -92,7 +100,7 @@ function buildGalleryCard(item, folder, index, options, showLink) {
 
   if (item.file) {
     var img = document.createElement('img');
-    img.src = encodeURI(folder + '/' + item.file);
+    img.src = imageUrl(folder, item.file);
     img.alt = item.name || '';
     img.loading = 'lazy';
     applyCrop(img, item);
@@ -220,7 +228,10 @@ function buildGalleryGroup(group, folder, startIndex, options) {
 
   if (visible.length) {
     var grid = document.createElement('div');
-    grid.className = 'gallery-grid';
+    // A group with fewer than 3 photos has a single row, so its columns
+    // match its photo count (1 or 2); otherwise the standard grid applies.
+    grid.className = 'gallery-grid' +
+      (visible.length < 3 ? ' gallery-grid--cols-' + visible.length : '');
     visible.forEach(function (photo, i) {
       // The group shows one link of its own, so the individual photo
       // cards don't get one.
@@ -411,7 +422,7 @@ document.addEventListener('DOMContentLoaded', function () {
     var probe = new Image();
     probe.onload = function () { loaded.push(file); settle(); };
     probe.onerror = function () { settle(); };
-    probe.src = encodeURI('photos/' + file);
+    probe.src = imageUrl('photos', file);
   });
 
   function settle() {
@@ -426,7 +437,7 @@ function startHeroSlideshow(slideshow, files) {
   files.forEach(function (file, i) {
     var slide = document.createElement('div');
     slide.className = 'hero-slide' + (i === 0 ? ' is-active' : '');
-    slide.style.backgroundImage = 'url("' + encodeURI('photos/' + file) + '")';
+    slide.style.backgroundImage = 'url("' + imageUrl('photos', file) + '")';
     slideshow.insertBefore(slide, slideshow.firstChild);
   });
 
@@ -478,7 +489,7 @@ function buildWorkPhotoFrame(folder, item, lazy) {
   frame.className = 'gallery-frame gallery-frame--natural';
 
   var img = document.createElement('img');
-  img.src = encodeURI(folder + '/' + item.file);
+  img.src = imageUrl(folder, item.file);
   img.alt = item.name || '';
   if (lazy) img.loading = 'lazy';
   img.addEventListener('error', function () {

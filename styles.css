@@ -658,26 +658,18 @@ body.lightbox-open{ overflow: hidden; }
    hover captions, progress photos
    =========================================================== */
 
-/* ---------- groups: photos in the last row fill the box ----------
-   Inside a group the grid is built from 6 columns. A normal photo spans 2
-   (three per row). If the last row is short, its photos stretch to fill:
-   one photo spans all 6, two photos span 3 each. Narrower screens do the
-   same with their 2-column and 1-column layouts. */
+/* ---------- groups: every photo is the same size ----------
+   Inside a group, photos sit in the standard grid (3 columns, 2 on
+   tablets, 1 on phones), so each photo takes up one third of the box,
+   margin included. A short last row doesn't stretch: its photos stay the
+   same size as all the others and line up to the left.
+   A group with only 2 photos (or 1) is a single row, so each photo takes
+   up one half (or all) of the box. */
 
-.gallery-group > .gallery-grid{ grid-template-columns: repeat(6, 1fr); }
-
-@media (min-width: 901px){
-  .gallery-group > .gallery-grid > .gallery-card{ grid-column: span 2; }
-  .gallery-group > .gallery-grid > .gallery-card:last-child:nth-child(3n+1){ grid-column: span 6; }
-  .gallery-group > .gallery-grid > .gallery-card:last-child:nth-child(3n+2){ grid-column: span 3; }
-  .gallery-group > .gallery-grid > .gallery-card:nth-last-child(2):nth-child(3n+1){ grid-column: span 3; }
-}
-@media (min-width: 561px) and (max-width: 900px){
-  .gallery-group > .gallery-grid > .gallery-card{ grid-column: span 3; }
-  .gallery-group > .gallery-grid > .gallery-card:last-child:nth-child(odd){ grid-column: span 6; }
-}
+.gallery-group > .gallery-grid.gallery-grid--cols-1{ grid-template-columns: 1fr; }
+.gallery-group > .gallery-grid.gallery-grid--cols-2{ grid-template-columns: repeat(2, 1fr); }
 @media (max-width: 560px){
-  .gallery-group > .gallery-grid{ grid-template-columns: 1fr; }
+  .gallery-group > .gallery-grid.gallery-grid--cols-2{ grid-template-columns: 1fr; }
 }
 
 /* "Project Details" link sits below a group's photos. */

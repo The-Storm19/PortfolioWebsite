@@ -157,7 +157,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     zoom: .75
   },
  {
-    file: "HardCider_Mockup@0.25x.jpg",
+    file: "Lambein-Sweatshirt@0.25x.jpg",
     name: "Hall Brawl Contest Winner",
     date: "2026",
     short: "This logo won a completion for my university Dorm sweatshirt competition.",
@@ -165,7 +165,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
      crop: "center top"
   },
   {
-    file: "Lambein-Sweatshirt@0.25x.jpg",
+    file: "ProductReplacement@0.25x.jpg",
     name: "Vine and Branches Logo",
     date: "2026",
     short: "A logo for a young adults group called Vine and Branches.",
