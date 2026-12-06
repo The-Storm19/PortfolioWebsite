@@ -17,6 +17,7 @@
   --paper-dim: #fffaf3;
   --ink: #803500;
   --ink-soft: #1D2642;
+  --link: #1D2642; /* Space Indigo, from the style guide */
   --safelight: #803500;
   --safelight-dim: #803500;
   --developer: #3C4630;
@@ -263,7 +264,8 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
   font-family: var(--font-body);
   font-weight: thin;
   text-decoration: none;
-  border-bottom: 1px solid var(--ink);
+  color: var(--link);
+  border-bottom: 1px solid var(--link);
   padding-bottom: 0.1em;
 }
 .text-link:hover{ border-color: var(--safelight); color: var(--safelight-dim); }
@@ -695,3 +697,106 @@ body.lightbox-open{ overflow: hidden; }
 
 .page-intro{ padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.5rem, 4vw, 2rem); max-width: 52rem; }
 .page-intro .eyebrow-num{ display: block; margin-bottom: 0.8rem; }
+
+/* ===========================================================
+   Added: group fill, Project Details link position, sections,
+   hover captions, progress photos
+   =========================================================== */
+
+/* ---------- groups: every photo is the same size ----------
+   Inside a group, photos sit in the standard grid (3 columns, 2 on
+   tablets, 1 on phones), so each photo takes up one third of the box,
+   margin included. A short last row doesn't stretch: its photos stay the
+   same size as all the others and line up to the left.
+   A group with only 2 photos (or 1) is a single row, so each photo takes
+   up one half (or all) of the box. */
+
+.gallery-group > .gallery-grid.gallery-grid--cols-1{ grid-template-columns: 1fr; }
+.gallery-group > .gallery-grid.gallery-grid--cols-2{ grid-template-columns: repeat(2, 1fr); }
+@media (max-width: 560px){
+  .gallery-group > .gallery-grid.gallery-grid--cols-2{ grid-template-columns: 1fr; }
+}
+
+/* "Project Details" link sits below a group's photos. */
+.gallery-group-foot{ margin-top: clamp(1.1rem, 2.5vw, 1.6rem); }
+.gallery-group-foot .gallery-more-link{ margin-top: 0; }
+
+/* ---------- sections (e.g. Documentary / Studio Work) ----------
+   A section is a larger panel that holds photos and groups. The first is
+   framed in Terracotta on Floral White; the second in Space Indigo on
+   White Truffle, so they read as clearly different from each other. */
+
+.gallery-category{
+  grid-column: 1 / -1;
+  background: var(--paper-dim);
+  border: 2px solid var(--ink);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  margin: clamp(0.5rem, 2vw, 1.25rem) 0;
+}
+.gallery-category-head{
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+.gallery-category-title{
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  color: var(--ink);
+}
+
+.gallery-category--alt{
+  background: var(--paper);
+  border-color: var(--ink-soft);
+}
+.gallery-category--alt .gallery-category-head{ border-bottom-color: var(--ink-soft); }
+.gallery-category--alt .gallery-category-title{ color: var(--ink-soft); }
+.gallery-category--alt .gallery-group{ background: var(--paper-dim); }
+
+/* ---------- hover captions (Photography page) ----------
+   The short description fades in over the photo on hover or keyboard
+   focus. Devices that can't hover show it under the photo instead. */
+
+.gallery-hover{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(3,6,13,0.15) 0%, rgba(3,6,13,0.85) 100%);
+  color: var(--paper-dim);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none; /* clicks still reach the photo (lightbox) */
+}
+.gallery-hover p{
+  margin: 0;
+  max-width: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.gallery-frame--has-hover:hover .gallery-hover,
+.gallery-frame--has-hover:focus-within .gallery-hover{ opacity: 1; }
+
+.gallery-short-touch{ display: none; }
+@media (hover: none){
+  .gallery-hover{ display: none; }
+  .gallery-short-touch{ display: block; }
+}
+
+/* ---------- progress photos (Project Details page) ----------
+   Smaller than the regular photos, with the step's text beside them. */
+
+.work-progress{
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.work-progress-title{ margin-bottom: 1.25rem; }
+.work-progress-step{
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  margin: 0 0 1.75rem;
+}
+@media (max-width: 560px){ .work-progress-step{ grid-template-columns: 1fr; } }
+.work-progress-text p:last-child{ margin-bottom: 0; }
