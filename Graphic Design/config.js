@@ -177,12 +177,12 @@ window.GRAPHIC_DESIGN_ITEMS = [
     long: "During my internship with Masthof Press, this was a collaboration with the authors of the book to design the layout and cover.",
     photos: [
       {
-        file: "Book#1_Mockup@0.25x.jpg",
+        file: "Book1_Mockup@0.25x.jpg",
         name: "Children's Book Cover Design",
         short: "A children's book designed while working for Masthof Press."
       },
       {
-        file: "Book#2_Mockup@0.25x.jpg",
+        file: "Book2_Mockup@0.25x.jpg",
         name: "Children's Book Cover Design",
         short: "A children's book designed while working for Masthof Press."
       }
