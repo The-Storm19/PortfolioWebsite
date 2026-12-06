@@ -162,7 +162,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     short: "This logo won a completion for my university Dorm sweatshirt competition.",
     long: "The sweatshirt design was inspired by the unique building architecture of Lambein residence hall, while taking a minimalist approach to create wearable college attire. The design won the Hall Brawl Contest and was produced into sweatshirts sold on the campus. In the end, this design won but was changed to add a bible verse. Therefore, the font is not the same as had originally been envisioned.",
     crop: "center top",
-    zoom: 1.25x
+    zoom: 1.25
   },
   {
     file: "ProductReplacement@0.25x.jpg",
@@ -177,12 +177,12 @@ window.GRAPHIC_DESIGN_ITEMS = [
     long: "During my internship with Masthof Press, this was a collaboration with the authors of the book to design the layout and cover.",
     photos: [
       {
-        file: "Book1_Mockup@0.25x.jpg",
+        file: "Book1_Mockup0.5x.jpg",
         name: "Children's Book Cover Design",
         short: "A children's book designed while working for Masthof Press."
       },
       {
-        file: "Book2_Mockup@0.25x.jpg",
+        file: "Book2_Mockup0.25x.jpg",
         name: "Children's Book Cover Design",
         short: "A children's book designed while working for Masthof Press."
       }
