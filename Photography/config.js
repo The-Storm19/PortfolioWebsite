@@ -24,14 +24,14 @@
 
         short  one or two sentences shown on the page
 
-        long   the fuller description shown when someone clicks "Read more"
+        long   the fuller description shown when someone clicks "Project Details"
 
 
    A GROUP OF PHOTOS
    -----------------
    A group is a set of photos that belong to one project or series. On the
    page it gets its own titled section, visibly separate from everything
-   else. When someone clicks "Read more" on any photo in a group, they land
+   else. When someone clicks "Project Details" on any photo in a group, they land
    on a page showing the group's description and ALL of the photos in the
    group.
 
@@ -50,12 +50,12 @@
         group  the title shown above the group
         date   shown under the title (optional)
         long   ONE description for the whole series, shown on the
-               "Read more" page (individual photos in a group don't
+               "Project Details" page (individual photos in a group don't
                have their own "long")
         photos the photos in the group. Each needs file, name, and short
                (and can have its own date if you like).
         spotlight  (optional) set to true to feature the group's first
-               photo on the "Read more" page: it is shown larger, with
+               photo on the "Project Details" page: it is shown larger, with
                a bigger title, ahead of the other photos. Leave it out
                (or set it to false) for the standard layout. Example:
 
@@ -66,8 +66,60 @@
                    photos: [ ... ]
                  },
 
-   A group shows a single "Read more" link (under its title) that opens
-   its project page. Individual photos in a group have no link of their own.
+   A group shows a single "Project Details" link (below its photos) that
+   opens its project page. Individual photos in a group have no link of
+   their own.
+
+
+   HIDING THE "PROJECT DETAILS" LINK (optional, photo or group)
+   ------------------------------------------------------------
+   Add  link: false,  to a single photo's block, or to a group's block (next
+   to group / date / long), and its "Project Details" link is not shown.
+   The project page itself still works; there is just no link to it. Leave
+   the line out (or use link: true) and the link appears as usual.
+
+     { file: "one.jpg", name: "...", short: "...", long: "...", link: false },
+
+
+   PROGRESS PHOTOS (optional, photos inside a group)
+   -------------------------------------------------
+   Add  progress: true,  to a photo inside a group and it is left off this
+   page. It only appears on the group's "Project Details" page, in a
+   "Progress" list below the main photos, shown smaller than the regular
+   photos with its text beside it.
+
+   For a progress photo, "name" is the title of that step (optional) and
+   "short" is the short description of that step.
+
+     {
+       file: "step-1.jpg",
+       progress: true,
+       name: "Rough sketch",
+       short: "Thumbnail sketches to settle on the composition."
+     },
+
+   Progress photos are shown in the order they are listed. They are never
+   the spotlight photo, and they don't count toward filling the group's
+   rows on this page.
+
+
+   SECTIONS (optional, photo or group)
+   -----------------------------------
+   Add  section: "Name",  to a single photo's block or a group's block to
+   place it in a titled section. Entries that share a section name are
+   gathered into one panel with that name as its heading, and each section
+   is styled differently from the next. Sections appear in the order each
+   name first shows up in this file; inside a section, entries keep the
+   order they are listed in. Entries with no section are shown loose.
+
+     { file: "one.jpg", name: "...", short: "...", section: "Studio Work" },
+
+
+   HOVER DESCRIPTIONS (Photography page)
+   -------------------------------------
+   On the Photography page, each photo's "short" description appears over
+   the photo when a visitor hovers over it. On phones and tablets (no
+   hover) it is shown under the photo instead.
 
    To take a photo out of a group, move its { ... }, block out of the
    photos [ ] list and paste it among the other single photos.
@@ -90,7 +142,7 @@
         zoom: 1.5,         1 = no zoom. 1.5 = 50% closer, 2 = twice as
                            close, zooming in toward the crop point.
 
-   Cropping only affects the thumbnails. The "Read more" page always
+   Cropping only affects the thumbnails. The "Project Details" page always
    shows photos whole.
 
    (The shape of the standard frame itself is set in one place: the
@@ -104,6 +156,8 @@
 window.PHOTOGRAPHY_ITEMS = [
   {
     file: "IMG_0229.jpg-1.jpg",
+    section: "Documentary",
+    link: false,
     name: "The Train in the Window",
     date: "2023",
     short: "Framing the beautiful breaking dawn of the old world with a decaying window.",
@@ -111,6 +165,8 @@ window.PHOTOGRAPHY_ITEMS = [
   },
   {
     file: "IMG_0673.jpg",
+    section: "Studio Work",
+    link: false,
     name: "Floating Mushroom",
     date: "2023",
     short: "Studio project that worked with capturing the beauty of nature in a studio environment.",
@@ -119,6 +175,8 @@ window.PHOTOGRAPHY_ITEMS = [
   },
   {
     file: "IMG_0084.jpg",
+    section: "Documentary",
+    link: false,
     name: "Bucket in the Dark",
     date: "2023",
     short: "In a class project to photograph the beauty in a rundown building sat a bucket in the sun.",
@@ -126,6 +184,8 @@ window.PHOTOGRAPHY_ITEMS = [
   },
   {
     group: "Macro Milkweed",
+    section: "Studio Work",
+    link: false,
     date: "2023",
     long: "The description of the whole series goes here — this is what shows up on the \"Read more\" page for every photo in this group.",
     photos: [
@@ -143,6 +203,8 @@ window.PHOTOGRAPHY_ITEMS = [
   },
   {
     file: "glass.1.final.schreier.Analiese.JPG",
+    section: "Studio Work",
+    link: false,
     name: "Glass study",
     date: "2026",
     short: "A studio lighting final that focused on line quality.",
@@ -151,6 +213,8 @@ window.PHOTOGRAPHY_ITEMS = [
   },
   {
     file: "IMG_7737.jpg",
+    section: "Studio Work",
+    link: false,
     name: "Glasss with Flower",
     date: "2026",
     short: "A studio lighting final that combined glass and shadow to depict the delicate balance.",
@@ -159,6 +223,8 @@ window.PHOTOGRAPHY_ITEMS = [
   },
   {
     group: "Senegal",
+    section: "Documentary",
+    link: false,
     date: "2022",
     long: "The description of the whole series goes here — this is what shows up on the \"Read more\" page for every photo in this group.",
     photos: [

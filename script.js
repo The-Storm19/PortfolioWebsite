@@ -22,6 +22,15 @@ document.addEventListener('DOMContentLoaded', function () {
 //   - a single photo:  { file, name, date, short, long }
 //   - a group:         { group, date, long, photos: [ { file, name, short }, ... ] }
 //
+// Optional fields (see the config.js files for details):
+//   link: false        on a photo or group: hide its "Project Details" link
+//   progress: true     on a photo in a group: leave it off the gallery page
+//                      and show it only on the Project Details page
+//   section: "Name"    on a photo or group: entries sharing a section name are
+//                      gathered into one titled, visibly separate panel
+// And, for a page that passes { hoverCaptions: true } to renderGalleryItems,
+// each photo's `short` description appears when the photo is hovered.
+//
 // A group gets its own titled, visibly separate section, and all of its
 // photos share the group's one "long" description.
 //
@@ -57,10 +66,26 @@ function applyCrop(img, item) {
   }
 }
 
-function buildGalleryCard(item, folder, index, options, showReadMore) {
+// Every link from the gallery to a project page uses this label.
+// (Hide any one of them with `link: false` in config.js.)
+var PROJECT_LINK_LABEL = 'Project Details';
+
+function buildProjectLink(folder, file) {
+  var link = document.createElement('a');
+  link.className = 'text-link gallery-more-link';
+  link.href = 'work.html?folder=' + encodeURIComponent(folder) + '&file=' + encodeURIComponent(file);
+  link.textContent = PROJECT_LINK_LABEL;
+  return link;
+}
+
+function buildGalleryCard(item, folder, index, options, showLink) {
   var card = document.createElement('article');
   card.className = 'gallery-card';
   if (options.type) card.setAttribute('data-type', options.type);
+
+  // When the page asks for hover captions, the short description sits over
+  // the photo and fades in on hover (or keyboard focus).
+  var hoverOn = !!options.hoverCaptions && !!item.short;
 
   var frame = document.createElement('div');
   frame.className = 'gallery-frame';
@@ -100,6 +125,16 @@ function buildGalleryCard(item, folder, index, options, showReadMore) {
       }
     });
   }
+
+  if (hoverOn) {
+    var hover = document.createElement('div');
+    hover.className = 'gallery-hover';
+    var hoverText = document.createElement('p');
+    hoverText.textContent = item.short;
+    hover.appendChild(hoverText);
+    frame.appendChild(hover);
+    frame.classList.add('gallery-frame--has-hover');
+  }
   card.appendChild(frame);
 
   var body = document.createElement('div');
@@ -121,20 +156,23 @@ function buildGalleryCard(item, folder, index, options, showReadMore) {
 
   if (item.short) {
     var short = document.createElement('p');
+    // With hover captions on, this copy only shows on devices that can't
+    // hover (phones/tablets); see .gallery-short-touch in styles.css.
+    if (hoverOn) short.className = 'gallery-short-touch';
     short.textContent = item.short;
     body.appendChild(short);
   }
 
-  if (showReadMore && item.file) {
-    var moreLink = document.createElement('a');
-    moreLink.className = 'text-link gallery-more-link';
-    moreLink.href = 'work.html?folder=' + encodeURIComponent(folder) + '&file=' + encodeURIComponent(item.file);
-    moreLink.textContent = 'Read more';
-    body.appendChild(moreLink);
+  if (showLink && item.file) {
+    body.appendChild(buildProjectLink(folder, item.file));
   }
 
   card.appendChild(body);
   return card;
+}
+
+function isProgressPhoto(photo) {
+  return !!photo && !!photo.progress;
 }
 
 function buildGalleryGroup(group, folder, startIndex, options) {
@@ -143,16 +181,23 @@ function buildGalleryGroup(group, folder, startIndex, options) {
   if (options.type) section.setAttribute('data-type', options.type);
   if (group.group) section.setAttribute('aria-label', group.group);
 
-  // One "Read more" link per group, pointing at the group's project page.
-  // (Any photo in the group opens the same page, so the first one is used.)
+  // Progress photos (progress: true) never appear here; they only show on
+  // the group's Project Details page.
+  var visible = group.photos.filter(function (p) { return !isProgressPhoto(p); });
+  var hasProgress = visible.length !== group.photos.length;
+
+  // One "Project Details" link per group, below its photos, pointing at the
+  // group's project page. (Any photo in the group opens the same page, so
+  // the first one is used.)
   var firstFile = '';
-  group.photos.some(function (p) {
+  visible.concat(group.photos).some(function (p) {
     if (p && p.file) { firstFile = p.file; return true; }
     return false;
   });
-  var hasMore = !!firstFile && !!(group.long || group.spotlight);
+  var hasMore = group.link !== false && !!firstFile &&
+    !!(group.long || group.spotlight || hasProgress);
 
-  if (group.group || group.date || hasMore) {
+  if (group.group || group.date) {
     var head = document.createElement('div');
     head.className = 'gallery-group-head';
 
@@ -170,27 +215,51 @@ function buildGalleryGroup(group, folder, startIndex, options) {
       head.appendChild(meta);
     }
 
-    if (hasMore) {
-      var moreLink = document.createElement('a');
-      moreLink.className = 'text-link gallery-more-link';
-      moreLink.href = 'work.html?folder=' + encodeURIComponent(folder) + '&file=' + encodeURIComponent(firstFile);
-      moreLink.textContent = 'Read more';
-      head.appendChild(moreLink);
-    }
-
     section.appendChild(head);
   }
 
-  var grid = document.createElement('div');
-  grid.className = 'gallery-grid';
-  group.photos.forEach(function (photo, i) {
-    // The group shows one "Read more" link in its header, so the
-    // individual photo cards don't get their own.
-    grid.appendChild(buildGalleryCard(photo, folder, startIndex + i, options, false));
-  });
-  section.appendChild(grid);
+  if (visible.length) {
+    var grid = document.createElement('div');
+    grid.className = 'gallery-grid';
+    visible.forEach(function (photo, i) {
+      // The group shows one link of its own, so the individual photo
+      // cards don't get one.
+      grid.appendChild(buildGalleryCard(photo, folder, startIndex + i, options, false));
+    });
+    section.appendChild(grid);
+  }
+
+  if (hasMore) {
+    var foot = document.createElement('div');
+    foot.className = 'gallery-group-foot';
+    foot.appendChild(buildProjectLink(folder, firstFile));
+    section.appendChild(foot);
+  }
 
   return section;
+}
+
+// A titled, visibly separate panel that holds every entry sharing one
+// `section` name in config.js (e.g. "Documentary", "Studio Work").
+function buildGallerySection(name, options, position) {
+  var section = document.createElement('section');
+  section.className = 'gallery-category' + (position % 2 === 1 ? ' gallery-category--alt' : '');
+  if (options.type) section.setAttribute('data-type', options.type);
+  section.setAttribute('aria-label', name);
+
+  var head = document.createElement('div');
+  head.className = 'gallery-category-head';
+  var title = document.createElement('h2');
+  title.className = 'gallery-category-title';
+  title.textContent = name;
+  head.appendChild(title);
+  section.appendChild(head);
+
+  var grid = document.createElement('div');
+  grid.className = 'gallery-grid';
+  section.appendChild(grid);
+
+  return { element: section, grid: grid };
 }
 
 function renderGalleryItems(items, folder, container, options) {
@@ -200,14 +269,49 @@ function renderGalleryItems(items, folder, container, options) {
   var frag = document.createDocumentFragment();
   var index = 0;
 
-  items.forEach(function (entry) {
+  function addEntry(entry, parent) {
     if (isGalleryGroup(entry)) {
-      frag.appendChild(buildGalleryGroup(entry, folder, index, options));
+      parent.appendChild(buildGalleryGroup(entry, folder, index, options));
       index += entry.photos.length;
     } else {
-      frag.appendChild(buildGalleryCard(entry, folder, index, options, !!entry.long));
+      var showLink = !!entry.long && entry.link !== false;
+      parent.appendChild(buildGalleryCard(entry, folder, index, options, showLink));
       index += 1;
     }
+  }
+
+  var hasSections = items.some(function (e) { return !!(e && e.section); });
+
+  if (!hasSections) {
+    items.forEach(function (entry) { addEntry(entry, frag); });
+    container.appendChild(frag);
+    return;
+  }
+
+  // Gather entries by section name, in the order each name first appears.
+  // Entries with no section stay loose, where they first appear.
+  var buckets = [];
+  items.forEach(function (entry) {
+    var name = (entry && entry.section) || '';
+    var bucket = null;
+    buckets.forEach(function (b) { if (b.name === name) bucket = b; });
+    if (!bucket) {
+      bucket = { name: name, entries: [] };
+      buckets.push(bucket);
+    }
+    bucket.entries.push(entry);
+  });
+
+  var sectionCount = 0;
+  buckets.forEach(function (bucket) {
+    if (!bucket.name) {
+      bucket.entries.forEach(function (entry) { addEntry(entry, frag); });
+      return;
+    }
+    var built = buildGallerySection(bucket.name, options, sectionCount);
+    sectionCount += 1;
+    bucket.entries.forEach(function (entry) { addEntry(entry, built.grid); });
+    frag.appendChild(built.element);
   });
 
   container.appendChild(frag);
@@ -421,6 +525,54 @@ function renderWorkPhoto(container, folder, item) {
   container.appendChild(body);
 }
 
+// The "Progress" list on a Project Details page: every photo in the group
+// marked progress: true, each shown small with its description beside it.
+// For a progress photo, `name` is the step's title (optional) and `short`
+// is the short description of that step.
+function buildProgressSection(folder, photos) {
+  var section = document.createElement('section');
+  section.className = 'work-progress';
+
+  var heading = document.createElement('h2');
+  heading.className = 'h-card work-progress-title';
+  heading.textContent = 'Progress';
+  section.appendChild(heading);
+
+  photos.forEach(function (photo) {
+    var step = document.createElement('figure');
+    step.className = 'work-progress-step';
+    step.appendChild(buildWorkPhotoFrame(folder, photo, true));
+
+    var text = document.createElement('figcaption');
+    text.className = 'work-progress-text';
+
+    if (photo.name) {
+      var name = document.createElement('h3');
+      name.className = 'h-card';
+      name.textContent = photo.name;
+      text.appendChild(name);
+    }
+
+    if (photo.date) {
+      var meta = document.createElement('p');
+      meta.className = 'meta';
+      meta.textContent = photo.date;
+      text.appendChild(meta);
+    }
+
+    if (photo.short) {
+      var short = document.createElement('p');
+      short.textContent = photo.short;
+      text.appendChild(short);
+    }
+
+    step.appendChild(text);
+    section.appendChild(step);
+  });
+
+  return section;
+}
+
 function renderWorkGroup(container, folder, group) {
   container.classList.add('work-detail--group');
   if (group.group) document.title = group.group + ' — Analiese Schreier';
@@ -451,52 +603,64 @@ function renderWorkGroup(container, folder, group) {
 
   container.appendChild(head);
 
-  var grid = document.createElement('div');
-  grid.className = 'work-group-photos';
-
-  // Optional "project spotlight" (spotlight: true in config.js): the first
-  // photo listed is shown larger, with a bigger title, ahead of the rest.
-  var spotlightOn = !!group.spotlight;
-  var shown = 0;
-
+  // Regular photos go in the main grid; progress photos (progress: true)
+  // go in their own "Progress" list below it.
+  var regular = [];
+  var progress = [];
   group.photos.forEach(function (photo) {
     if (!photo.file) return;
-
-    var isSpotlight = spotlightOn && shown === 0;
-    shown += 1;
-
-    var figure = document.createElement('figure');
-    figure.className = 'work-group-item' + (isSpotlight ? ' work-group-item--spotlight' : '');
-    figure.appendChild(buildWorkPhotoFrame(folder, photo, !isSpotlight));
-
-    var caption = document.createElement('figcaption');
-    caption.className = 'gallery-body';
-
-    if (photo.name) {
-      var name = document.createElement(isSpotlight ? 'h2' : 'h3');
-      name.className = isSpotlight ? 'h-section' : 'h-card';
-      name.textContent = photo.name;
-      caption.appendChild(name);
-    }
-
-    if (photo.date) {
-      var photoMeta = document.createElement('p');
-      photoMeta.className = 'meta';
-      photoMeta.textContent = photo.date;
-      caption.appendChild(photoMeta);
-    }
-
-    if (photo.short) {
-      var short = document.createElement('p');
-      short.textContent = photo.short;
-      caption.appendChild(short);
-    }
-
-    figure.appendChild(caption);
-    grid.appendChild(figure);
+    (isProgressPhoto(photo) ? progress : regular).push(photo);
   });
 
-  container.appendChild(grid);
+  if (regular.length) {
+    var grid = document.createElement('div');
+    grid.className = 'work-group-photos';
+
+    // Optional "project spotlight" (spotlight: true in config.js): the first
+    // regular photo listed is shown larger, with a bigger title, ahead of
+    // the rest.
+    var spotlightOn = !!group.spotlight;
+
+    regular.forEach(function (photo, i) {
+      var isSpotlight = spotlightOn && i === 0;
+
+      var figure = document.createElement('figure');
+      figure.className = 'work-group-item' + (isSpotlight ? ' work-group-item--spotlight' : '');
+      figure.appendChild(buildWorkPhotoFrame(folder, photo, !isSpotlight));
+
+      var caption = document.createElement('figcaption');
+      caption.className = 'gallery-body';
+
+      if (photo.name) {
+        var name = document.createElement(isSpotlight ? 'h2' : 'h3');
+        name.className = isSpotlight ? 'h-section' : 'h-card';
+        name.textContent = photo.name;
+        caption.appendChild(name);
+      }
+
+      if (photo.date) {
+        var photoMeta = document.createElement('p');
+        photoMeta.className = 'meta';
+        photoMeta.textContent = photo.date;
+        caption.appendChild(photoMeta);
+      }
+
+      if (photo.short) {
+        var short = document.createElement('p');
+        short.textContent = photo.short;
+        caption.appendChild(short);
+      }
+
+      figure.appendChild(caption);
+      grid.appendChild(figure);
+    });
+
+    container.appendChild(grid);
+  }
+
+  if (progress.length) {
+    container.appendChild(buildProgressSection(folder, progress));
+  }
 }
 
 // Sends the "Back" link on the work page to where the visitor came from.

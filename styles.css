@@ -17,6 +17,7 @@
   --paper-dim: #fffaf3;
   --ink: #803500;
   --ink-soft: #1D2642;
+  --link: #1D2642; /* Space Indigo, from the style guide */
   --safelight: #803500;
   --safelight-dim: #803500;
   --developer: #3C4630;
@@ -262,7 +263,8 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
   font-family: var(--font-body);
   font-weight: thin;
   text-decoration: none;
-  border-bottom: 1px solid var(--ink);
+  color: var(--link);
+  border-bottom: 1px solid var(--link);
   padding-bottom: 0.1em;
 }
 .text-link:hover{ border-color: var(--safelight); color: var(--safelight-dim); }
@@ -650,3 +652,114 @@ body.lightbox-open{ overflow: hidden; }
 
 .page-intro{ padding: clamp(2.5rem, 6vw, 4rem) 0 clamp(1.5rem, 4vw, 2rem); max-width: 52rem; }
 .page-intro .eyebrow-num{ display: block; margin-bottom: 0.8rem; }
+
+/* ===========================================================
+   Added: group fill, Project Details link position, sections,
+   hover captions, progress photos
+   =========================================================== */
+
+/* ---------- groups: photos in the last row fill the box ----------
+   Inside a group the grid is built from 6 columns. A normal photo spans 2
+   (three per row). If the last row is short, its photos stretch to fill:
+   one photo spans all 6, two photos span 3 each. Narrower screens do the
+   same with their 2-column and 1-column layouts. */
+
+.gallery-group > .gallery-grid{ grid-template-columns: repeat(6, 1fr); }
+
+@media (min-width: 901px){
+  .gallery-group > .gallery-grid > .gallery-card{ grid-column: span 2; }
+  .gallery-group > .gallery-grid > .gallery-card:last-child:nth-child(3n+1){ grid-column: span 6; }
+  .gallery-group > .gallery-grid > .gallery-card:last-child:nth-child(3n+2){ grid-column: span 3; }
+  .gallery-group > .gallery-grid > .gallery-card:nth-last-child(2):nth-child(3n+1){ grid-column: span 3; }
+}
+@media (min-width: 561px) and (max-width: 900px){
+  .gallery-group > .gallery-grid > .gallery-card{ grid-column: span 3; }
+  .gallery-group > .gallery-grid > .gallery-card:last-child:nth-child(odd){ grid-column: span 6; }
+}
+@media (max-width: 560px){
+  .gallery-group > .gallery-grid{ grid-template-columns: 1fr; }
+}
+
+/* "Project Details" link sits below a group's photos. */
+.gallery-group-foot{ margin-top: clamp(1.1rem, 2.5vw, 1.6rem); }
+.gallery-group-foot .gallery-more-link{ margin-top: 0; }
+
+/* ---------- sections (e.g. Documentary / Studio Work) ----------
+   A section is a larger panel that holds photos and groups. The first is
+   framed in Terracotta on Floral White; the second in Space Indigo on
+   White Truffle, so they read as clearly different from each other. */
+
+.gallery-category{
+  grid-column: 1 / -1;
+  background: var(--paper-dim);
+  border: 2px solid var(--ink);
+  padding: clamp(1.25rem, 3vw, 2.25rem);
+  margin: clamp(0.5rem, 2vw, 1.25rem) 0;
+}
+.gallery-category-head{
+  margin-bottom: clamp(1.25rem, 3vw, 2rem);
+  padding-bottom: 1rem;
+  border-bottom: 2px solid var(--ink);
+}
+.gallery-category-title{
+  font-size: clamp(1.9rem, 4.5vw, 2.8rem);
+  color: var(--ink);
+}
+
+.gallery-category--alt{
+  background: var(--paper);
+  border-color: var(--ink-soft);
+}
+.gallery-category--alt .gallery-category-head{ border-bottom-color: var(--ink-soft); }
+.gallery-category--alt .gallery-category-title{ color: var(--ink-soft); }
+.gallery-category--alt .gallery-group{ background: var(--paper-dim); }
+
+/* ---------- hover captions (Photography page) ----------
+   The short description fades in over the photo on hover or keyboard
+   focus. Devices that can't hover show it under the photo instead. */
+
+.gallery-hover{
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: flex-end;
+  padding: 1rem;
+  background: linear-gradient(180deg, rgba(3,6,13,0.15) 0%, rgba(3,6,13,0.85) 100%);
+  color: var(--paper-dim);
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  pointer-events: none; /* clicks still reach the photo (lightbox) */
+}
+.gallery-hover p{
+  margin: 0;
+  max-width: none;
+  font-size: 0.95rem;
+  line-height: 1.4;
+}
+.gallery-frame--has-hover:hover .gallery-hover,
+.gallery-frame--has-hover:focus-within .gallery-hover{ opacity: 1; }
+
+.gallery-short-touch{ display: none; }
+@media (hover: none){
+  .gallery-hover{ display: none; }
+  .gallery-short-touch{ display: block; }
+}
+
+/* ---------- progress photos (Project Details page) ----------
+   Smaller than the regular photos, with the step's text beside them. */
+
+.work-progress{
+  margin-top: clamp(2rem, 5vw, 3.5rem);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.work-progress-title{ margin-bottom: 1.25rem; }
+.work-progress-step{
+  display: grid;
+  grid-template-columns: minmax(0, 16rem) 1fr;
+  gap: clamp(1rem, 3vw, 2rem);
+  align-items: start;
+  margin: 0 0 1.75rem;
+}
+@media (max-width: 560px){ .work-progress-step{ grid-template-columns: 1fr; } }
+.work-progress-text p:last-child{ margin-bottom: 0; }
