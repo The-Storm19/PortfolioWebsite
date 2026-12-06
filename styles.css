@@ -97,6 +97,7 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
 
 .site-header{
   position: relative;
+  z-index: 100;
   border-bottom: 1px solid var(--line);
   background: var(--paper);
 }
@@ -297,7 +298,7 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
 
 /* ---------- hero slideshow (Home) ----------
    A static logo/wordmark sits centered over a set of photos that
-   slowly cross-fade behind it, pulled from photos/config.js. */
+   scroll past in a collage behind it, pulled from photos/config.js. */
 
 .hero-slideshow{
   position: relative;
@@ -310,15 +311,41 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
   background: var(--ink); /* shows while photos load, or if none load */
 }
 
-.hero-slide{
+/* Collage: horizontal strips of photos drifting past (see script.js).
+   Strip sizes, count and speed are set from script.js to suit the screen. */
+.hero-collage{
   position: absolute;
   inset: 0;
-  background-size: cover;
-  background-position: center;
-  opacity: 0;
-  transition: opacity 1.8s ease;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: var(--hero-gap, 6px);
 }
-.hero-slide.is-active{ opacity: 1; }
+.hero-row{
+  flex: none;
+  overflow: hidden;
+}
+.hero-track{
+  display: flex;
+  height: 100%;
+  width: max-content;
+  animation: hero-scroll 60s linear infinite;
+  will-change: transform;
+}
+.hero-track img{
+  display: block;
+  flex: none;
+  max-width: none;
+  margin-right: var(--hero-gap, 6px);
+}
+.hero-row--reverse .hero-track{ animation-direction: reverse; }
+
+@keyframes hero-scroll{
+  to{ transform: translate3d(-50%, 0, 0); }
+}
+@media (prefers-reduced-motion: reduce){
+  .hero-track{ animation: none; }
+}
 
 .hero-slideshow::after{
   content: "";
@@ -359,6 +386,24 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
   border-bottom-color: var(--paper);
 }
 .hero-more-link:hover{ color: var(--stop); border-bottom-color: var(--stop); }
+
+/* Soft shadow behind the wordmark and "More about me" so they stay
+   readable over the photo collage. */
+.hero-logo::before{
+  content: "";
+  position: absolute;
+  inset: -2.5rem -3rem;
+  z-index: -1;
+  pointer-events: none;
+  background: radial-gradient(ellipse at center,
+    rgba(24,25,15,0.7) 0%,
+    rgba(24,25,15,0.45) 40%,
+    rgba(24,25,15,0) 72%);
+}
+.hero-wordmark,
+.hero-more-link{
+  text-shadow: 0 1px 3px rgba(24,25,15,0.6), 0 2px 18px rgba(24,25,15,0.55);
+}
 
 /* ---------- section heading pattern ---------- */
 
