@@ -154,7 +154,6 @@ window.GRAPHIC_DESIGN_ITEMS = [
     short: "This illustration was used for product label.",
     long: "Product label design for a brewer that made small-batch, handcrafted wine and hard cider. The customer wanted an illustrated character inspired by a Mari Lwyd and shillelagh walking stick. One hand is holding a stick that looks like a clove, and the other hand is holding a stick of cinnamon. The customer wanted a vintage, elegant feel for the design.",
     crop: "center top",
-    zoom: .75
   },
  {
     file: "Lambein-Sweatshirt@0.25x.jpg",
@@ -162,7 +161,8 @@ window.GRAPHIC_DESIGN_ITEMS = [
     date: "2026",
     short: "This logo won a completion for my university Dorm sweatshirt competition.",
     long: "The sweatshirt design was inspired by the unique building architecture of Lambein residence hall, while taking a minimalist approach to create wearable college attire. The design won the Hall Brawl Contest and was produced into sweatshirts sold on the campus. In the end, this design won but was changed to add a bible verse. Therefore, the font is not the same as had originally been envisioned.",
-     crop: "center top"
+    crop: "center top",
+    zoom: 1.25x
   },
   {
     file: "ProductReplacement@0.25x.jpg",
