@@ -151,6 +151,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     file: "HardCider_Mockup@0.25x.jpg",
     name: "Hard Cider Packaging",
     date: "2026",
+    short: ,
     long: "Product label design for a brewer that made small-batch, handcrafted wine and hard cider. The customer wanted an illustrated character inspired by a Mari Lwyd and shillelagh walking stick. One hand is holding a stick that looks like a clove, and the other hand is holding a stick of cinnamon. The customer wanted a vintage, elegant feel for the design.",
     crop: "50% 80%",
     zoom: 1.5
@@ -159,6 +160,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     file: "Lambein-Sweatshirt@0.25x.jpg",
     name: "Hall Brawl Contest Winner",
     date: "2026",
+    short: ,
     long: "The sweatshirt design was inspired by the unique building architecture of Lambein residence hall, while taking a minimalist approach to create wearable college attire. The design won the Hall Brawl Contest and was produced into sweatshirts sold on the campus. In the end, this design won but was changed to add a bible verse. Therefore, the font is not the same as had originally been envisioned.",
     crop: "center center",
     zoom: 1.25
@@ -167,6 +169,7 @@ window.GRAPHIC_DESIGN_ITEMS = [
     file: "ProductReplacement@0.25x.jpg",
     name: "Vine and Branches Logo",
     date: "2026",
+    short: ,
     long: "This logo was redesigned for a church young adult group. The client requested that it include the letters V and B. The sideways oval represents a crown, while the cross replaced the “and” symbol, both representing Christian faith. Multiple iterations were created to achieve a final, successful product.",
     zoom: 1.25
   },
@@ -178,11 +181,13 @@ window.GRAPHIC_DESIGN_ITEMS = [
       {
         file: "Book1_Mockup0.5x.jpg",
         name: "Children's Book Cover Design",
+        short: ,
         zoom: 1.5
       },
       {
         file: "Book2_Mockup0.25x.jpg",
         name: "Children's Book Cover Design",
+        short: ,
         zoom: 1.5
       }
     ]
@@ -191,18 +196,21 @@ window.GRAPHIC_DESIGN_ITEMS = [
     file: "SchreierBusinessCard_Mockup@0.25x.jpg",
     name: "Small Business Branding",
     date: "2025",
+    short: ,
     long: "Designed a Logo and branding package for an LLC contracting business based on the customer's initial needs and feedback."
   },
   {
     file: "Free_Keychain_Mockup_3@0.25x.jpg",
     name: "Event Competition Logo Design",
     date: "2025",
+    short: ,
     long: "This design was selected as a runner-up in a logo competition for the Schuylkill River Sojourn for the summer of 2025. The famous Peacock Bridge located on the river and a kayak paddle were chosen as symbols to represent and commemorate the event."
   },
   {
     file: "Free_Toiletry_Bag_Mockup@0.25x.jpg",
     name: "Screen Printing Shirt Design",
     date: "2026",
+    short: ,
     long: "Used blocks of pure color to depict a deer in a field of flowers."
   },
   {
