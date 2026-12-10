@@ -229,7 +229,8 @@ window.GRAPHIC_DESIGN_ITEMS = [
     zoom: 1.25
   },
   {
-    group: "Vine and Branches Logo",
+    file: "ProductReplacement@0.25x.jpg",
+    name: "Vine and Branches Logo",
     date: "2026",
     long: "",
     single: true,
