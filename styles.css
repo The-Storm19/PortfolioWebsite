@@ -801,3 +801,33 @@ body.lightbox-open{ overflow: hidden; }
 }
 @media (max-width: 560px){ .work-progress-step{ grid-template-columns: 1fr; } }
 .work-progress-text p:last-child{ margin-bottom: 0; }
+
+/* ---------- logo images ---------- */
+
+/* Header logo (portrait, 3:4). Sized by HEIGHT so it never makes the
+   header tall; width follows automatically. */
+.brand{
+  display: block;
+  flex: 0 1 auto;
+  min-width: 0;
+  line-height: 0;
+}
+.brand img{
+  height: clamp(2.5rem, 7vw, 4rem);
+  width: auto;
+  max-width: 100%;
+}
+
+/* Hero lockup (wide, about 2.5:1). Sized by width; height follows. */
+.hero-logo h1{
+  margin: 0.5rem 0;
+  line-height: 0;
+}
+.hero-logo h1 img{
+  width: clamp(240px, 60vw, 760px);
+  max-width: 100%;
+  height: auto;
+  margin: 0 auto;
+  /* replaces the wordmark's text-shadow so it stays readable on the collage */
+  filter: drop-shadow(0 2px 12px rgba(24,25,15,0.55));
+}
