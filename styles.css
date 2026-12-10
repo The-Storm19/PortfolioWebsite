@@ -389,7 +389,7 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
 
 /* Soft shadow behind the wordmark and "More about me" so they stay
    readable over the photo collage. */
-.hero-logo::before{
+/*.hero-logo::before{
   content: "";
   position: absolute;
   inset: -2.5rem -3rem;
@@ -399,7 +399,7 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
     rgba(24,25,15,0.7) 0%,
     rgba(24,25,15,0.45) 40%,
     rgba(24,25,15,0) 72%);
-}
+}*/
 .hero-wordmark,
 .hero-more-link{
   text-shadow: 0 1px 3px rgba(24,25,15,0.6), 0 2px 18px rgba(24,25,15,0.55);
