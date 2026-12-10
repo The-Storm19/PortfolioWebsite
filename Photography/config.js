@@ -125,6 +125,71 @@
    photos [ ] list and paste it among the other single photos.
 
 
+   SINGLE-PHOTO GROUPS (optional, group)
+   -------------------------------------
+   Add  single: true,  to a group that has exactly ONE photo that is not
+   marked progress: true. On this page the group is then drawn as an
+   ordinary single photo: no group panel, no title bar. It uses that
+   photo's name, short, crop and zoom (the name falls back to the group's
+   title, and the date to the group's date). Its "Project Details" link
+   still opens the group's project page, which shows the group's
+   description and ALL of its photos, progress photos included.
+   If the group has two or more regular photos, this line is ignored.
+
+     {
+       group: "Project title",
+       single: true,
+       long: "...",
+       photos: [
+         { file: "final.jpg", name: "Final", short: "..." },
+         { file: "sketch.jpg", progress: true, name: "Sketch", short: "..." }
+       ]
+     },
+
+
+   PROJECT DETAILS LAYOUT: SECTION 1, SECTION 2, WRAP UP (optional)
+   ----------------------------------------------------------------
+   The Project Details page follows the "Website: Process Page" guide:
+
+     Title
+     Lead image      the first photo that isn't progress: true
+     Description     the entry's "long" text
+     Section 1       text on the left, one image on the right
+     Section 2       text on the left, one image on the right
+     Wrap Up         a one-sentence conclusion, then image(s) of the end
+                     product (usually different from the lead image)
+
+   Section 1, Section 2 and Wrap Up are optional. Add any of these to a
+   single photo's block or a group's block; a part you leave out is simply
+   not shown.
+
+     section1: {
+       heading: "Brainstorming",              (optional)
+       text: "Two or three sentences.",
+       file: "sketch.jpg",                    (optional, same folder)
+       caption: "Early thumbnails"            (optional)
+     },
+     section2: {
+       heading: "A change of direction",
+       text: "Two or three sentences.",
+       file: "draft.jpg"
+     },
+     wrapUp: {
+       text: "One sentence that brings us to the end product.",
+       files: ["end-1.jpg", "end-2.jpg"]      (one or more)
+     },
+
+   wrapUp can also be just the sentence:  wrapUp: "One sentence.",
+
+   Images named in section1, section2 or wrapUp don't need to be listed in
+   a group's photos. To keep an image off this page's main gallery, just
+   name it there and don't list it in photos. If it is listed, it is shown
+   in its section on the Project Details page instead of twice.
+   Progress photos that aren't used in a section still appear in the
+   "Progress" list. The Wrap Up always comes last.
+   Colors and fonts are not affected by any of this.
+
+
    CROPPING THUMBNAILS (optional, any photo)
    -----------------------------------------
    Every thumbnail on the page is drawn in the same standard frame, so

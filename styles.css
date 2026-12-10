@@ -831,3 +831,66 @@ body.lightbox-open{ overflow: hidden; }
   /* replaces the wordmark's text-shadow so it stays readable on the collage */
   filter: drop-shadow(0 2px 12px rgba(24,25,15,0.55));
 }
+
+/* ===========================================================
+   Project Details page: process-page layout
+   Lead image, Section 1, Section 2, Wrap Up. Uses the existing
+   colors, fonts and frames; nothing new is introduced.
+   =========================================================== */
+
+.work-detail--stacked{ display: block; }
+
+/* Lead image: shown whole, as large as the page allows. A very tall photo
+   is held to the height of the screen so it never needs scrolling past. */
+.work-lead{ margin: 0 0 clamp(1.5rem, 4vw, 2.5rem); }
+.work-lead .gallery-frame--natural img{
+  width: auto;
+  max-width: 100%;
+  max-height: 85vh;
+  margin: 0 auto;
+  object-fit: contain;
+}
+.work-lead .gallery-frame--natural.gallery-frame--fallback{ width: 100%; }
+
+.work-intro{ max-width: 52rem; margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.work-intro p:last-child{ margin-bottom: 0; }
+
+/* Section 1 / Section 2: text on the left, image on the right. */
+.work-section{
+  display: grid;
+  grid-template-columns: 1.8fr 1fr;
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+  padding: clamp(1.25rem, 3vw, 2rem) 0;
+  border-top: 1px solid var(--line);
+}
+.work-section--text-only{ grid-template-columns: 1fr; }
+.work-section-text p:last-child{ margin-bottom: 0; }
+.work-section-heading{ margin-bottom: 0.6rem; }
+.work-section-figure{ margin: 0; }
+.work-section-figure .caption{ margin-top: 0.5rem; }
+@media (max-width: 700px){ .work-section{ grid-template-columns: 1fr; } }
+
+/* Any further photos sit below the sections. */
+.work-detail--stacked .work-group-photos{
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+}
+
+/* Wrap Up: one sentence, then image(s) of the end product. */
+.work-wrapup{
+  margin-top: clamp(1.5rem, 4vw, 2.5rem);
+  padding-top: clamp(1.25rem, 3vw, 2rem);
+  border-top: 1px solid var(--line);
+}
+.work-wrapup-title{ margin-bottom: 0.6rem; }
+.work-wrapup .lede{ margin-bottom: 0; }
+.work-wrapup-photos{
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 3vw, 2.25rem);
+  align-items: start;
+  margin-top: 1.25rem;
+}
+.work-wrapup-photos--1{ grid-template-columns: 1fr; }
+.work-wrapup-photos figure{ margin: 0; }
+@media (max-width: 700px){ .work-wrapup-photos{ grid-template-columns: 1fr; } }

@@ -183,6 +183,24 @@ function isProgressPhoto(photo) {
   return !!photo && !!photo.progress;
 }
 
+// A group can opt in to being shown as a single photo (single: true in
+// config.js). That only applies when it has exactly ONE photo that is not
+// marked progress: true; returns that photo, or null.
+function singleGroupPhoto(group) {
+  if (!group || !group.single || !Array.isArray(group.photos)) return null;
+  var regular = group.photos.filter(function (p) {
+    return !!p && !!p.file && !isProgressPhoto(p);
+  });
+  return regular.length === 1 ? regular[0] : null;
+}
+
+// True when a group has anything to show on its Project Details page.
+function groupHasDetails(group) {
+  var hasProgress = group.photos.some(function (p) { return isProgressPhoto(p); });
+  return !!(group.long || group.spotlight || hasProgress ||
+    group.section1 || group.section2 || group.wrapUp);
+}
+
 function buildGalleryGroup(group, folder, startIndex, options) {
   var section = document.createElement('section');
   section.className = 'gallery-group';
@@ -192,7 +210,6 @@ function buildGalleryGroup(group, folder, startIndex, options) {
   // Progress photos (progress: true) never appear here; they only show on
   // the group's Project Details page.
   var visible = group.photos.filter(function (p) { return !isProgressPhoto(p); });
-  var hasProgress = visible.length !== group.photos.length;
 
   // One "Project Details" link per group, below its photos, pointing at the
   // group's project page. (Any photo in the group opens the same page, so
@@ -202,8 +219,7 @@ function buildGalleryGroup(group, folder, startIndex, options) {
     if (p && p.file) { firstFile = p.file; return true; }
     return false;
   });
-  var hasMore = group.link !== false && !!firstFile &&
-    !!(group.long || group.spotlight || hasProgress);
+  var hasMore = group.link !== false && !!firstFile && groupHasDetails(group);
 
   if (group.group || group.date) {
     var head = document.createElement('div');
@@ -281,7 +297,20 @@ function renderGalleryItems(items, folder, container, options) {
   var index = 0;
 
   function addEntry(entry, parent) {
-    if (isGalleryGroup(entry)) {
+    var solo = singleGroupPhoto(entry);
+    if (solo) {
+      // A group marked single: true with exactly one regular photo is drawn
+      // as an ordinary single photo card. Its name falls back to the group's
+      // title and its date to the group's date. The Project Details link
+      // still opens the whole group (every photo, progress photos too).
+      var item = {};
+      Object.keys(solo).forEach(function (key) { item[key] = solo[key]; });
+      if (!item.name) item.name = entry.group;
+      if (!item.date) item.date = entry.date;
+      var soloLink = entry.link !== false && groupHasDetails(entry);
+      parent.appendChild(buildGalleryCard(item, folder, index, options, soloLink));
+      index += 1;
+    } else if (isGalleryGroup(entry)) {
       parent.appendChild(buildGalleryGroup(entry, folder, index, options));
       index += entry.photos.length;
     } else {
@@ -635,37 +664,278 @@ function buildWorkPhotoFrame(folder, item, lazy) {
   return frame;
 }
 
-function renderWorkPhoto(container, folder, item) {
-  if (item.name) document.title = item.name + ' — Analiese Schreier';
+// ---------------------------------------------------------------------
+// Project Details page layout (follows the "Website: Process Page" guide)
+//
+//   Title (and date)
+//   Lead image           the first regular photo, shown whole and large
+//   Description          the entry's `long` text
+//   Section 1            text on the left, one image on the right
+//   Section 2            text on the left, one image on the right
+//   (any other photos, then the Progress list, if there are any)
+//   Wrap Up              one sentence, then image(s) of the end product
+//
+// Section 1, Section 2 and Wrap Up come from optional fields in config.js
+// (section1, section2, wrapUp). A part that isn't filled in is simply left
+// out. They work on single photos and on groups.
+// ---------------------------------------------------------------------
 
-  container.appendChild(buildWorkPhotoFrame(folder, item, false));
+// The file names a Wrap Up lists (wrapUp may be a plain sentence, or an
+// object with `text` and `files` / `file`).
+function wrapUpFiles(wrapUp) {
+  if (!wrapUp || typeof wrapUp === 'string') return [];
+  if (Array.isArray(wrapUp.files)) return wrapUp.files.filter(Boolean);
+  return wrapUp.file ? [wrapUp.file] : [];
+}
 
-  var body = document.createElement('div');
-  body.className = 'work-detail-body';
+// Every file used by Section 1, Section 2 or the Wrap Up, so the same photo
+// isn't shown a second time further down the page.
+function workClaimedFiles(entry) {
+  var claimed = {};
+  [entry.section1, entry.section2].forEach(function (s) {
+    if (s && s.file) claimed[s.file] = true;
+  });
+  wrapUpFiles(entry.wrapUp).forEach(function (f) { claimed[f] = true; });
+  return claimed;
+}
 
-  if (item.name) {
-    var heading = document.createElement('h1');
-    heading.className = 'h-section';
-    heading.textContent = item.name;
-    body.appendChild(heading);
+function buildWorkLead(folder, photo, title, spotlight, captioned) {
+  var figure = document.createElement('figure');
+  figure.className = 'work-lead';
+  figure.appendChild(buildWorkPhotoFrame(folder, photo, false));
+  if (!captioned) return figure;
+
+  var caption = document.createElement('figcaption');
+  caption.className = 'gallery-body';
+
+  // The page title already names the project, so the photo's own name is
+  // only repeated when it says something different.
+  if (photo.name && photo.name !== title) {
+    var name = document.createElement(spotlight ? 'h2' : 'h3');
+    name.className = spotlight ? 'h-section' : 'h-card';
+    name.textContent = photo.name;
+    caption.appendChild(name);
   }
 
-  if (item.date) {
+  if (photo.date) {
     var meta = document.createElement('p');
     meta.className = 'meta';
-    meta.textContent = item.date;
-    body.appendChild(meta);
+    meta.textContent = photo.date;
+    caption.appendChild(meta);
   }
 
-  var description = item.long || item.short;
-  if (description) {
+  if (photo.short) {
+    var short = document.createElement('p');
+    short.textContent = photo.short;
+    caption.appendChild(short);
+  }
+
+  if (caption.childNodes.length) figure.appendChild(caption);
+  return figure;
+}
+
+// Section 1 / Section 2: text on the left, one image on the right.
+// data = { heading, text, file, caption } (every part optional)
+function buildWorkSection(folder, data, label, title) {
+  var section = document.createElement('section');
+  section.className = 'work-section';
+  section.setAttribute('aria-label', data.heading || label);
+
+  var text = document.createElement('div');
+  text.className = 'work-section-text';
+
+  if (data.heading) {
+    var heading = document.createElement('h2');
+    heading.className = 'h-card work-section-heading';
+    heading.textContent = data.heading;
+    text.appendChild(heading);
+  }
+
+  if (data.text) {
+    var p = document.createElement('p');
+    p.textContent = data.text;
+    text.appendChild(p);
+  }
+
+  section.appendChild(text);
+
+  if (data.file) {
+    var figure = document.createElement('figure');
+    figure.className = 'work-section-figure';
+    figure.appendChild(buildWorkPhotoFrame(folder, {
+      file: data.file,
+      name: data.alt || data.heading || title || ''
+    }, true));
+
+    if (data.caption) {
+      var cap = document.createElement('figcaption');
+      cap.className = 'caption';
+      cap.textContent = data.caption;
+      figure.appendChild(cap);
+    }
+
+    section.appendChild(figure);
+  } else {
+    section.classList.add('work-section--text-only');
+  }
+
+  return section;
+}
+
+// Wrap Up: a one-sentence conclusion, then image(s) of the end product.
+// wrapUp = "One sentence."   or   { heading, text, files: [...] }
+function buildWrapUp(folder, wrapUp, title) {
+  var isText = typeof wrapUp === 'string';
+  var text = isText ? wrapUp : (wrapUp.text || '');
+  var files = wrapUpFiles(wrapUp);
+  if (!text && !files.length) return null;
+
+  var section = document.createElement('section');
+  section.className = 'work-wrapup';
+  section.setAttribute('aria-label', 'Wrap Up');
+
+  var heading = document.createElement('h2');
+  heading.className = 'h-card work-wrapup-title';
+  heading.textContent = (!isText && wrapUp.heading) || 'Wrap Up';
+  section.appendChild(heading);
+
+  if (text) {
+    var p = document.createElement('p');
+    p.className = 'lede';
+    p.textContent = text;
+    section.appendChild(p);
+  }
+
+  if (files.length) {
+    var grid = document.createElement('div');
+    grid.className = 'work-wrapup-photos' + (files.length === 1 ? ' work-wrapup-photos--1' : '');
+    files.forEach(function (file) {
+      var figure = document.createElement('figure');
+      figure.appendChild(buildWorkPhotoFrame(folder, { file: file, name: title || '' }, true));
+      grid.appendChild(figure);
+    });
+    section.appendChild(grid);
+  }
+
+  return section;
+}
+
+// Builds the whole page from a plain description of it:
+//   { title, date, description, regular: [photos], progress: [photos],
+//     section1, section2, wrapUp, spotlight, leadCaption }
+function renderWorkPage(container, folder, page) {
+  container.classList.add('work-detail--stacked');
+  if (page.title) document.title = page.title + ' \u2014 Analiese Schreier';
+
+  var head = document.createElement('div');
+  head.className = 'work-group-head';
+
+  if (page.title) {
+    var heading = document.createElement('h1');
+    heading.className = 'h-section';
+    heading.textContent = page.title;
+    head.appendChild(heading);
+  }
+
+  if (page.date) {
+    var meta = document.createElement('p');
+    meta.className = 'meta';
+    meta.textContent = page.date;
+    head.appendChild(meta);
+  }
+
+  container.appendChild(head);
+
+  // Lead image: the first regular photo.
+  var lead = page.regular[0];
+  if (lead) {
+    container.appendChild(
+      buildWorkLead(folder, lead, page.title, !!page.spotlight, !!page.leadCaption)
+    );
+  }
+
+  if (page.description) {
+    var intro = document.createElement('div');
+    intro.className = 'work-intro';
     var desc = document.createElement('p');
     desc.className = 'lede';
-    desc.textContent = description;
-    body.appendChild(desc);
+    desc.textContent = page.description;
+    intro.appendChild(desc);
+    container.appendChild(intro);
   }
 
-  container.appendChild(body);
+  // Section 1 and Section 2.
+  [page.section1, page.section2].forEach(function (data, i) {
+    if (data && (data.text || data.heading || data.file)) {
+      container.appendChild(buildWorkSection(folder, data, 'Section ' + (i + 1), page.title));
+    }
+  });
+
+  // Any further regular photos.
+  var others = page.regular.slice(1);
+  if (others.length) {
+    var grid = document.createElement('div');
+    grid.className = 'work-group-photos';
+
+    others.forEach(function (photo) {
+      var figure = document.createElement('figure');
+      figure.className = 'work-group-item';
+      figure.appendChild(buildWorkPhotoFrame(folder, photo, true));
+
+      var caption = document.createElement('figcaption');
+      caption.className = 'gallery-body';
+
+      if (photo.name) {
+        var name = document.createElement('h3');
+        name.className = 'h-card';
+        name.textContent = photo.name;
+        caption.appendChild(name);
+      }
+
+      if (photo.date) {
+        var photoMeta = document.createElement('p');
+        photoMeta.className = 'meta';
+        photoMeta.textContent = photo.date;
+        caption.appendChild(photoMeta);
+      }
+
+      if (photo.short) {
+        var short = document.createElement('p');
+        short.textContent = photo.short;
+        caption.appendChild(short);
+      }
+
+      figure.appendChild(caption);
+      grid.appendChild(figure);
+    });
+
+    container.appendChild(grid);
+  }
+
+  // Progress photos not already used by a section.
+  if (page.progress.length) {
+    container.appendChild(buildProgressSection(folder, page.progress));
+  }
+
+  // Wrap Up comes last.
+  if (page.wrapUp) {
+    var wrap = buildWrapUp(folder, page.wrapUp, page.title);
+    if (wrap) container.appendChild(wrap);
+  }
+}
+
+function renderWorkPhoto(container, folder, item) {
+  renderWorkPage(container, folder, {
+    title: item.name,
+    date: item.date,
+    description: item.long || item.short,
+    regular: [item],
+    progress: [],
+    section1: item.section1,
+    section2: item.section2,
+    wrapUp: item.wrapUp,
+    leadCaption: false
+  });
 }
 
 // The "Progress" list on a Project Details page: every photo in the group
@@ -718,92 +988,31 @@ function buildProgressSection(folder, photos) {
 
 function renderWorkGroup(container, folder, group) {
   container.classList.add('work-detail--group');
-  if (group.group) document.title = group.group + ' — Analiese Schreier';
 
-  var head = document.createElement('div');
-  head.className = 'work-group-head';
-
-  if (group.group) {
-    var heading = document.createElement('h1');
-    heading.className = 'h-section';
-    heading.textContent = group.group;
-    head.appendChild(heading);
-  }
-
-  if (group.date) {
-    var meta = document.createElement('p');
-    meta.className = 'meta';
-    meta.textContent = group.date;
-    head.appendChild(meta);
-  }
-
-  if (group.long) {
-    var desc = document.createElement('p');
-    desc.className = 'lede';
-    desc.textContent = group.long;
-    head.appendChild(desc);
-  }
-
-  container.appendChild(head);
-
-  // Regular photos go in the main grid; progress photos (progress: true)
-  // go in their own "Progress" list below it.
+  // Photos named in Section 1, Section 2 or the Wrap Up are shown there, not
+  // again below. Everything else: regular photos go in the main area, and
+  // progress photos (progress: true) in their own "Progress" list.
+  var claimed = workClaimedFiles(group);
   var regular = [];
   var progress = [];
   group.photos.forEach(function (photo) {
-    if (!photo.file) return;
+    if (!photo.file || claimed[photo.file]) return;
     (isProgressPhoto(photo) ? progress : regular).push(photo);
   });
 
-  if (regular.length) {
-    var grid = document.createElement('div');
-    grid.className = 'work-group-photos';
-
-    // Optional "project spotlight" (spotlight: true in config.js): the first
-    // regular photo listed is shown larger, with a bigger title, ahead of
-    // the rest.
-    var spotlightOn = !!group.spotlight;
-
-    regular.forEach(function (photo, i) {
-      var isSpotlight = spotlightOn && i === 0;
-
-      var figure = document.createElement('figure');
-      figure.className = 'work-group-item' + (isSpotlight ? ' work-group-item--spotlight' : '');
-      figure.appendChild(buildWorkPhotoFrame(folder, photo, !isSpotlight));
-
-      var caption = document.createElement('figcaption');
-      caption.className = 'gallery-body';
-
-      if (photo.name) {
-        var name = document.createElement(isSpotlight ? 'h2' : 'h3');
-        name.className = isSpotlight ? 'h-section' : 'h-card';
-        name.textContent = photo.name;
-        caption.appendChild(name);
-      }
-
-      if (photo.date) {
-        var photoMeta = document.createElement('p');
-        photoMeta.className = 'meta';
-        photoMeta.textContent = photo.date;
-        caption.appendChild(photoMeta);
-      }
-
-      if (photo.short) {
-        var short = document.createElement('p');
-        short.textContent = photo.short;
-        caption.appendChild(short);
-      }
-
-      figure.appendChild(caption);
-      grid.appendChild(figure);
-    });
-
-    container.appendChild(grid);
-  }
-
-  if (progress.length) {
-    container.appendChild(buildProgressSection(folder, progress));
-  }
+  renderWorkPage(container, folder, {
+    title: group.group,
+    date: group.date,
+    description: group.long,
+    regular: regular,
+    progress: progress,
+    section1: group.section1,
+    section2: group.section2,
+    wrapUp: group.wrapUp,
+    // spotlight: true makes the lead photo's own title larger
+    spotlight: !!group.spotlight,
+    leadCaption: true
+  });
 }
 
 // Sends the "Back" link on the work page to where the visitor came from.

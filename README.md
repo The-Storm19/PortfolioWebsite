@@ -21,8 +21,9 @@
 13. [Click to enlarge](#enlarge)
 14. [How photo sizes work](#sizes)
 15. [The home page slideshow](#slideshow)
-16. [Cheat sheet of every option](#cheatsheet)
-17. [Something's wrong? Troubleshooting](#troubleshooting)
+16. [Single-photo groups and the process-page layout](#processpage)
+17. [Cheat sheet of every option](#cheatsheet)
+18. [Something's wrong? Troubleshooting](#troubleshooting)
 
 ---
 
@@ -461,6 +462,83 @@ window.HERO_PHOTOS = [
 
 ---
 
+<a id="processpage"></a>
+
+## 🧱 Single-photo groups and the process-page layout
+
+### Showing a one-photo group as a single photo
+
+Add `single: true,` to a group that has **exactly one** photo that isn't marked `progress: true`. On the gallery page it then appears as an ordinary single photo (no group panel or title bar), using that photo's `name`, `short`, `crop` and `zoom`. If the photo has no `name`, the group's `group` title is used; if it has no `date`, the group's `date` is used.
+
+Its **Project Details** link still opens the group's project page, which shows the group's description and **all** of the photos, progress photos included. If the group has two or more regular photos, `single` is ignored.
+
+```js
+{
+  group: "Vine and Branches Logo",
+  single: true,
+  long: "A logo redesign for a young adult group...",
+  photos: [
+    { file: "final-logo.jpg", name: "Final Logo", short: "The finished mark." },
+    { file: "sketch-1.jpg", progress: true, name: "Rough Sketch", short: "Pencil ideas." }
+  ]
+},
+```
+
+### The Project Details page layout
+
+The Project Details page follows the *Website: Process Page* guide:
+
+```
+ Title (and date)
+ ┌───────────────────────────────┐
+ │   LEAD IMAGE (final product)  │   ← the first photo that isn't progress: true
+ └───────────────────────────────┘
+ Description                         ← the entry's long text
+ ─────────────────────────────────
+ Section 1 text ............  ┌──────────┐
+ ...........................  │  image   │
+                              └──────────┘
+ ─────────────────────────────────
+ Section 2 text ............  ┌──────────┐
+ ...........................  │  image   │
+                              └──────────┘
+ ─────────────────────────────────
+ Wrap Up
+ One sentence conclusion.
+ ┌───────────────────────────────┐
+ │   IMAGE(S) OF THE END PRODUCT │
+ └───────────────────────────────┘
+```
+
+Section 1, Section 2 and Wrap Up are all **optional**. Add any of them to a single photo's block or a group's block, and leave out whatever you don't need:
+
+```js
+section1: {
+  heading: "Brainstorming",                 // optional
+  text: "Two or three sentences about where things started.",
+  file: "sketch.jpg",                       // optional, same folder
+  caption: "Early thumbnails"               // optional
+},
+section2: {
+  heading: "A change of direction",
+  text: "Two or three sentences about the decision that changed the project.",
+  file: "draft.jpg"
+},
+wrapUp: {
+  text: "One sentence that brings us to the end product.",
+  files: ["end-1.jpg", "end-2.jpg"]         // one or more
+},
+```
+
+`wrapUp` can also be just the sentence: `wrapUp: "One sentence.",`
+
+- Images named in `section1`, `section2` or `wrapUp` don't need to be listed in a group's `photos`. To keep an image **off the gallery page**, name it there and don't list it in `photos`. If it *is* listed, it is shown in its section instead of twice.
+- Progress photos that aren't used in a section still appear in the **Progress** list, and the **Wrap Up** always comes last.
+- With `spotlight: true`, the lead photo's own title is shown larger.
+- Colors, fonts and frames are unchanged.
+
+---
+
 <a id="cheatsheet"></a>
 
 ## 🧾 Cheat sheet of every option
@@ -480,6 +558,8 @@ Add these inside a photo's (or group's) block. Don't forget the comma at the end
 | `section` | `section: "Studio Work",` | Places it in a labeled section |
 | `crop` | `crop: "50% 20%",` | Which part of the photo the thumbnail keeps |
 | `zoom` | `zoom: 1.5,` | Zooms the thumbnail in (1 = none) |
+| `section1`, `section2` | `section1: { text: "...", file: "a.jpg" },` | Section 1 / Section 2 on the Project Details page (see [above](#processpage)) |
+| `wrapUp` | `wrapUp: { text: "...", files: ["end.jpg"] },` | Wrap Up on the Project Details page |
 
 ### For a group
 
@@ -492,6 +572,9 @@ Add these inside a photo's (or group's) block. Don't forget the comma at the end
 | `spotlight` | `spotlight: true,` | Features the first photo big on the Project Details page |
 | `link` | `link: false,` | Hides the group's Project Details link |
 | `section` | `section: "Documentary",` | Places the group in a labeled section |
+| `single` | `single: true,` | A group with exactly one regular photo is shown as a single photo on the gallery page |
+| `section1`, `section2` | `section1: { text: "...", file: "a.jpg" },` | Section 1 / Section 2 on the Project Details page |
+| `wrapUp` | `wrapUp: { text: "...", files: ["end.jpg"] },` | Wrap Up on the Project Details page |
 
 ### For a photo *inside* a group
 
