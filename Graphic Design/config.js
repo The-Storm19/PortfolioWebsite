@@ -232,11 +232,11 @@ window.GRAPHIC_DESIGN_ITEMS = [
     group: "Vine and Branches Logo",
     date: "2026",
     long: "",
+    single: true,
     photos: [
     {
-      file: "ProductReplacement@0.25x.jpg",
+      file: "ProductReplacement.jpg",
       name: "Vine and Branches Logo",
-      date: "2026",
       long: "This logo was redesigned for a church young adult group. The client requested that it include the letters V and B. The sideways oval represents a crown, while the cross replaced the “and” symbol, both representing Christian faith. Multiple iterations were created to achieve a final, successful product.",
       zoom: 1.25,
       spotlight: true
@@ -250,9 +250,12 @@ window.GRAPHIC_DESIGN_ITEMS = [
       file: "V+B_ProgressPage/V+B_Process02.jpg",
       progress: true,
       short: "While the use of a lantern would help the group identify with the specific church the group affiliates with, it ultimately caused the logo to be too busy. The use of the lamp was dropped in favor of a small cross between the V and B, which also stood in for the & in Vine and Branches.\n\tThe initial design of the logo only included the vine and the V&B letters. It was, however, determined that people seeing the logo with no connection to the group would not be able to identify and seek to connect with the group. For this reason, the decision to add a small full name of the group and its tagline would be a more desirable choice.\n\tThe shape of the logo and the opening of the vine at the bottom of the logo made it a workable solution to add that information, as it completed the visual flow of the oval."
-    }
-  ]
-  },
+    },
+  ],
+     wrapUp: {
+      text: "The final logo for the client did a better job of capturing the essence of the group with the inclusion of the design element of the vine and leaves, along with providing a visual connection to the name of the group."
+     }
+    },
   {
     group: "Children's Book Covers",
     date: "2025",

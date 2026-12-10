@@ -437,7 +437,7 @@ p{ margin: 0 0 1em; max-width: var(--measure); }
 .gallery-frame{
   position: relative;
   aspect-ratio: var(--gallery-aspect);
-  border: 1px solid var(--ink);
+  border: 0px solid var(--ink);
   overflow: hidden;
   background: var(--paper-dim);
 }
