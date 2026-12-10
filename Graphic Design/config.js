@@ -164,29 +164,11 @@ window.GRAPHIC_DESIGN_ITEMS = [
     zoom: 1.25
   },
   {
-    group: "Vine and Branches Logo",
+    file: "ProductReplacement@0.25x.jpg",
+    name: "Vine and Branches Logo",
     date: "2026",
-    long: "",
-    photos: [
-    {
-      file: "ProductReplacement@0.25x.jpg",
-      name: "Vine and Branches Logo",
-      date: "2026",
-      long: "This logo was redesigned for a church young adult group. The client requested that it include the letters V and B. The sideways oval represents a crown, while the cross replaced the “and” symbol, both representing Christian faith. Multiple iterations were created to achieve a final, successful product.",
-      zoom: 1.25,
-      spotlight: true
-    },  
-    {
-      file: "V+B_ProgressPage/V+B_Process01.jpg",
-      progress: true,
-      short: "The client requested a branded logo that they could use online and in print publications that would identify, and be recognizable, to people searching for a group of college and career Christians with which they may want to participate. Several of the deliverables were of an oval shape, use of the Letters “V&B” rather than the full name of Vine and Branches, and to reflect the Christian Atmosphere. The client wanted a simple, modern, clean look.The initial ideas for the logo for this client were to just use the letters V&B and possibly a cross. As the project progressed and upon looking at the style of the home church for this group I felt that a slightly softer look may be a better fit. It was then discussed to use images of a leafing vine, or possibly lantern."
-    },
-    {
-      file: "V+B_ProgressPage/V+B_Process02.jpg",
-      progress: true,
-      short: "While the use of a lantern would help the group identify with the specific church the group affiliates with, it ultimately caused the logo to be too busy. The use of the lamp was dropped in favor of a small cross between the V and B, which also stood in for the & in Vine and Branches.\n\tThe initial design of the logo only included the vine and the V&B letters. It was, however, determined that people seeing the logo with no connection to the group would not be able to identify and seek to connect with the group. For this reason, the decision to add a small full name of the group and its tagline would be a more desirable choice.\n\tThe shape of the logo and the opening of the vine at the bottom of the logo made it a workable solution to add that information, as it completed the visual flow of the oval."
-    }
-  ]
+    long: "This logo was redesigned for a church young adult group. The client requested that it include the letters V and B. The sideways oval represents a crown, while the cross replaced the “and” symbol, both representing Christian faith. Multiple iterations were created to achieve a final, successful product.",
+    zoom: 1.25
   },
   {
     group: "Children's Book Covers",
