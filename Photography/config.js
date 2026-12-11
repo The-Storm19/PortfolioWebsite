@@ -280,7 +280,7 @@ window.PHOTOGRAPHY_ITEMS = [
     file: "IMG_7737.jpg",
     section: "Studio Work",
     link: false,
-    name: "Glasss with Flower",
+    name: "Glass with Flower",
     date: "2026",
     short: "A studio lighting final that combined glass and shadow to depict the delicate balance.",
     long: "Add the longer description here — this is what shows up when someone clicks \"Read more.\"",
