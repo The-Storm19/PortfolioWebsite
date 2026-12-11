@@ -1069,7 +1069,7 @@ function renderWorkDetail() {
   if (!found) {
     var missing = document.createElement('p');
     missing.className = 'lede';
-    missing.textContent = "We couldn't find that project — it may have been renamed or removed.";
+    missing.textContent = "We couldn't find that project — it may have been renamed or removed. Try refreshing the page - if the content still fails to load, please submit a notice in the 'Contact' page.";
     container.appendChild(missing);
     return;
   }
