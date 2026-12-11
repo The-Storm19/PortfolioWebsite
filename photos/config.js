@@ -27,7 +27,7 @@
 window.HERO_PHOTOS = [
   "Book1_Mockup.jpg",
   "Book2_Mockup.jpg",
-  "LAMBEIN_Competition.PNG",
+  "Lambein-Sweatshirt@0.25x.jpg",
   "Sojourn_Logo.jpg",
-  "V&B_Logo.png"
+  "ProductReplacement@0.25x.jpg"
 ];
