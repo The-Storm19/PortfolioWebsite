@@ -274,6 +274,15 @@ window.GRAPHIC_DESIGN_ITEMS = [
       }
     ]
   },
+{
+       group: "Maple Syrup",
+       date: "2026",
+       long: "Maple syrup labels that reflect the natural, rustic feel of the company while making it easy to recognize. Along with a tab for the top to show that they are fresh and to indicate the grade of the syrup. Together, the designs create a cohesive and minimalistic look that highlights the maple syrup and its presentation.",
+       photos: [
+         { file: "SchreierAnaliese_Photoshop@0.5x.jpg", name: "Full Bottle" },
+         { file: "SchreierAnaliese_MiniFront.jpeg", name: "Sampler Bottle" }
+       ]
+     },
   {
     file: "SchreierBusinessCard_Mockup@0.25x.jpg",
     name: "Small Business Branding",
