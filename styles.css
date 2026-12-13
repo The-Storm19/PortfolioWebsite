@@ -896,3 +896,38 @@ body.lightbox-open{ overflow: hidden; }
 .work-wrapup-photos--1{ grid-template-columns: 1fr; }
 .work-wrapup-photos figure{ margin: 0; }
 @media (max-width: 700px){ .work-wrapup-photos{ grid-template-columns: 1fr; } }
+
+/* ===========================================================
+   BRAND-TEXT-LAYOUT
+   Logo and tagline sit side by side, vertically centered.
+   The text scales with the window and wraps to two lines on
+   narrow screens instead of overflowing next to the menu.
+   =========================================================== */
+
+.site-header .wrap{ gap: 1rem; }
+
+.brand{
+  display: flex;
+  align-items: center;
+  gap: clamp(0.5rem, 1.5vw, 1rem);
+  white-space: normal;
+}
+.brand img{
+  flex: none;
+  max-width: none;
+}
+
+.brand .brand-text{
+  color: var(--bone-grey);
+  font-family: var(--font-display);
+  font-weight: 400;
+  font-size: clamp(0.8rem, 0.5rem + 1.1vw, 1.25rem);
+  line-height: 1.15;
+  letter-spacing: 0.01em;
+  min-width: 0;
+  text-wrap: balance;
+}
+
+.nav-toggle{ flex: none; }
+.primary-nav{ flex: none; }
+.primary-nav a{ white-space: nowrap; }
