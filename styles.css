@@ -918,7 +918,7 @@ body.lightbox-open{ overflow: hidden; }
 }
 
 .brand .brand-text{
-  color: var(--bone-grey);
+  color: var(--safelight);
   font-family: var(--font-display);
   font-weight: 400;
   font-size: clamp(0.8rem, 0.5rem + 1.1vw, 1.25rem);
